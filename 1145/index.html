@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilo e Medidas | Luciana Rossetto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#6E0734;--vinho2:#8A1B49;--dour:#B49557;--creme:#FAF7F2;--bege:#EDE2D6;--graf:#2B2426}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--creme);color:var(--graf);font-family:'Raleway',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding:22px 20px 40px}
+.brand{text-align:center;font-size:11px;letter-spacing:5px;color:var(--dour);font-weight:600;margin:6px 0 18px}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--vinho);line-height:1.2}
+h1{font-size:32px}h2{font-size:26px}
+h1 em,h2 em{font-style:italic;color:var(--dour)}
+p{line-height:1.55;font-size:16px}
+.sub{color:#5a4a4f;margin-top:12px}
+.rule{width:60px;height:2px;background:var(--dour);margin:20px 0}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 6px;color:var(--vinho)}
+input{width:100%;padding:14px;border:1.5px solid #d9c9bb;border-radius:12px;font-size:18px;background:#fff;font-family:inherit;color:var(--graf)}
+input:focus{outline:none;border-color:var(--vinho)}
+.hint{font-size:13px;color:#6b5a60;margin-top:8px;line-height:1.5}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:999px;padding:16px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;background:var(--vinho);color:#fff;margin-top:22px}
+.btn.alt{background:transparent;color:var(--vinho);border:1.5px solid var(--vinho)}
+.btn:active{transform:scale(.99)}
+.msg{color:#a3162f;font-size:14px;margin-top:10px;min-height:18px}
+.prog{height:5px;background:var(--bege);border-radius:5px;overflow:hidden;margin:2px 0 8px}
+.prog i{display:block;height:100%;background:var(--vinho);width:0;transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6b5a60}
+.back{background:none;border:0;color:var(--vinho);font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;padding:6px 0}
+.q{margin:18px 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;text-align:left;background:#fff;border:1.5px solid #e2d4c6;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.4;font-family:inherit;color:var(--graf);cursor:pointer;transition:.15s}
+.opt:active,.opt.sel{background:var(--vinho);color:#fff;border-color:var(--vinho)}
+.card{background:#fff;border:1.5px solid #e2d4c6;border-radius:18px;padding:18px;margin-top:16px}
+.row{display:flex;gap:16px;align-items:center}
+.fig{flex:0 0 96px}
+.how{font-size:15px;line-height:1.55}
+.tip{font-size:13.5px;color:#5a4a4f;margin-top:10px;line-height:1.5}
+ul.list{margin:12px 0 0 18px}ul.list li{margin:7px 0;line-height:1.5;font-size:15px}
+.unit{display:flex;align-items:center;gap:10px}.unit span{font-weight:600;color:var(--vinho)}
+.sum{width:100%;border-collapse:collapse;margin-top:6px}
+.sum td{padding:9px 4px;border-bottom:1px solid #eee2d6;font-size:15px}.sum td:last-child{text-align:right;font-weight:600;color:var(--vinho)}
+.rank{display:flex;gap:14px;align-items:flex-start}
+.num{font-family:'Playfair Display',serif;font-style:italic;font-size:44px;color:var(--dour);line-height:1;width:34px;flex-shrink:0}
+.rank h3{font-family:'Playfair Display',serif;font-weight:500;font-size:25px;color:var(--vinho)}
+.words{font-size:14px;color:var(--vinho2);font-weight:600;margin:4px 0 8px}
+.bar{height:6px;background:var(--bege);border-radius:6px;margin:10px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--dour)}
+.small{font-size:13.5px;color:#5a4a4f;margin-top:8px;line-height:1.5}
+.tag{display:inline-block;font-size:11px;letter-spacing:2px;color:var(--dour);font-weight:600;margin-bottom:6px}
+.foot{text-align:center;font-size:12px;color:#8a7a7f;margin-top:30px;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+(function(){
+var WHATS='5511919511145';
+var ST={
+ N:{n:'Natural',w:'Essencialismo, espontaneidade, naturalidade e conforto'},
+ P:{n:'Ponderada',w:'Atemporalidade, discrição, segurança e adequação'},
+ S:{n:'Sofisticada',w:'Refinamento, exclusividade, equilíbrio e perfeição'},
+ O:{n:'Nostálgica',w:'Gentileza, leveza, sensibilidade e acessibilidade'},
+ I:{n:'Inovadora',w:'Ousadia, fashion e o novo'},
+ C:{n:'Contemporânea',w:'Versatilidade, casualidade, atualidade e praticidade'},
+ T:{n:'Teatral',w:'Cosmopolita, dramaticidade, firmeza e impacto'},
+ J:{n:'Jovial',w:'Prazer, vivacidade, descontração e diversão'},
+ A:{n:'Artística',w:'Unicidade, expressividade, criatividade e originalidade'},
+ G:{n:'Glamourosa',w:'Magnetismo, exuberância, vaidade e sensualidade'}
+};
+var Q=[
+ {t:'Quando penso nas minhas roupas...',b:0,o:{N:'Adoro peças básicas, modelagens soltas e confortáveis',P:'Adoro usar alfaiataria clássica',S:'Adoro usar roupas exclusivas de grife',O:'Adoro usar peças que tenham um significado importante para mim',I:'Adoro usar peças inspiradas na temporada',C:'Adoro combinar peças básicas com peças da moda validada',T:'Adoro peças estruturadas, geométricas e oversized',J:'Adoro usar camisetas com estampas divertidas',A:'Adoro misturar peças diferentes e usá-las de uma maneira nada convencional',G:'Adoro usar peças justas e com brilho'}},
+ {t:'Nas cores, eu...',b:0,o:{N:'Uso cores básicas e neutras',P:'Uso cores neutras e combinações discretas',S:'Uso looks monocromáticos ou bicolores',O:'Uso cores em tons pastel',I:'Uso as cores recém-lançadas nos desfiles de moda',C:'Combino cores básicas e neutras com cores da moda',T:'Uso cores contrastantes no meu look',J:'Uso cores vibrantes',A:'Uso diversas cores e combino elas do meu jeito',G:'Uso cores chamativas, brilhantes e metalizadas'}},
+ {t:'Nos acessórios, eu...',b:0,o:{N:'Quase não uso acessórios',P:'Uso joias ou semijoias discretas, clássicas e de qualidade',S:'Uso joias ou semijoias exclusivas e de grife',O:'Uso acessórios delicados',I:'Uso acessórios recém-lançados nos desfiles de moda',C:'Uso acessórios práticos e modernos',T:'Uso poucos acessórios, porém grandes e impactantes',J:'Uso acessórios divertidos e coloridos',A:'Uso acessórios de estilos diferentes de maneira singular',G:'Uso acessórios chamativos, barulhentos e com brilho'}},
+ {t:'Na hora de escolher, eu...',b:0,o:{N:'Priorizo roupas básicas, simples e confortáveis',P:'Priorizo roupas clássicas e atemporais',S:'Priorizo roupas sofisticadas e exclusivas',O:'Priorizo roupas com detalhes sutis',I:'Priorizo roupas da última tendência da moda',C:'Priorizo roupas versáteis e atuais',T:'Priorizo roupas assimétricas e desproporcionais',J:'Priorizo roupas divertidas e confortáveis',A:'Priorizo combinar minhas roupas de uma forma criativa e diferente',G:'Priorizo roupas que destacam as formas do meu corpo'}},
+ {t:'Quando as pessoas olham para mim, eu transpareço...',b:1,o:{N:'Simplicidade e informalidade',P:'Seriedade e formalidade',S:'Requinte e status',O:'Suavidade e acessibilidade',I:'Inovação e ousadia',C:'Praticidade e modernidade',T:'Firmeza e distanciamento',J:'Jovialidade e diversão',A:'Criatividade e originalidade',G:'Glamour e sensualidade'}},
+ {t:'Se eu tivesse que me descrever...',b:1,o:{N:'Sou informal, espontânea e desapegada',P:'Sou séria, discreta e organizada',S:'Sou perfeccionista, seletiva e impecável',O:'Sou amigável, atenciosa e compreensiva',I:'Sou antenada, arrojada e fashion',C:'Sou ativa, prática e moderna',T:'Sou firme, impetuosa e audaciosa',J:'Sou descontraída, alegre e lúdica',A:'Sou expressiva, excêntrica e fora do padrão',G:'Sou atraente, confiante e valiosa'}},
+ {t:'Qual palavra mais combina com você?',b:1,o:{N:'Naturalidade',P:'Discrição',S:'Refinamento',O:'Gentileza',I:'Ousadia',C:'Versatilidade',T:'Impacto',J:'Diversão',A:'Criatividade',G:'Magnetismo'}}
+];
+var M=[
+ {k:'altura',n:'Altura',lo:120,hi:220,lvl:'altura',how:'Em pé, descalça, encostada na parede, com a cabeça reta. Marque o ponto mais alto da cabeça e meça do chão até a marca.',tip:'Vale a altura aproximada, sem precisar de precisão de milímetros.'},
+ {k:'ombros',n:'Largura dos ombros',lo:25,hi:70,lvl:'ombros',how:'Com a ajuda de alguém, meça por trás, em linha reta, de uma ponta do ombro até a outra (onde o braço começa).',tip:'A fita não acompanha a curva das costas. Ela vai reta, de um lado ao outro.'},
+ {k:'busto',n:'Busto',lo:60,hi:170,lvl:'busto',how:'Passe a fita ao redor do tórax, na altura da parte mais volumosa do busto, e mantenha-a paralela ao chão.',tip:'Use um sutiã comum, sem bojo muito acentuado. A fita fica rente ao corpo, sem apertar.'},
+ {k:'cintura',n:'Cintura',lo:45,hi:170,lvl:'cintura',how:'Meça ao redor da parte mais fina do tronco, que costuma ficar acima do umbigo. Se não houver uma parte mais fina, meça na altura do meio entre a última costela e o osso do quadril.',tip:'Expire normalmente e não encolha a barriga.'},
+ {k:'abdomen',n:'Abdômen',lo:50,hi:180,lvl:'abdomen',how:'Meça ao redor da barriga, na altura do umbigo, no ponto em que ela fica mais saliente.',tip:'Se o abdômen for plano e a medida for igual à cintura, tudo bem: informe o mesmo valor.'},
+ {k:'quadril',n:'Quadril',lo:60,hi:190,lvl:'quadril',how:'Meça ao redor da parte mais larga do quadril, incluindo o bumbum. Mantenha os pés juntos e a fita paralela ao chão.',tip:'Peça para alguém conferir, de lado, se a fita está reta.'}
+];
+var app=document.getElementById('app');
+var S={nome:'',tel:'',st:'intro',i:0,ans:[],orders:[],v:{},foto:''};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function resetOrders(){Q.forEach(function(q,k){S.orders[k]=shuf(Object.keys(q.o))})}
+resetOrders();
+var BR='<div class="brand">LUCIANA ROSSETTO</div>';
+var FT='<div class="foot">Metodologia francesa | +20 anos no corporativo</div>';
+function go(st,i){S.st=st;S.i=i||0;render()}
+function fig(l){
+ var g='stroke="#B49557" stroke-width="3" stroke-linecap="round"';
+ var marks={
+  altura:'<line x1="104" y1="12" x2="104" y2="292" '+g+'/><line x1="98" y1="12" x2="110" y2="12" '+g+'/><line x1="98" y1="292" x2="110" y2="292" '+g+'/>',
+  ombros:'<line x1="22" y1="64" x2="98" y2="64" '+g+'/><line x1="22" y1="57" x2="22" y2="71" '+g+'/><line x1="98" y1="57" x2="98" y2="71" '+g+'/>',
+  busto:'<path d="M32 92 Q60 102 88 92" fill="none" '+g+'/>',
+  cintura:'<path d="M40 128 Q60 134 80 128" fill="none" '+g+'/>',
+  abdomen:'<path d="M38 148 Q60 156 82 148" fill="none" '+g+'/>',
+  quadril:'<path d="M30 172 Q60 184 90 172" fill="none" '+g+'/>'
+ };
+ return '<svg viewBox="0 0 120 300" width="96" height="240" aria-hidden="true"><g fill="none" stroke="#6E0734" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="26" r="16"/><path d="M54 42 V54 M66 42 V54"/><path d="M54 54 Q28 58 26 76 L22 128 M66 54 Q92 58 94 76 L98 128"/><path d="M40 70 Q44 112 46 130 Q34 150 30 176 Q34 190 44 192 L50 290 H58 L60 200 L62 290 H70 L76 192 Q86 190 90 176 Q86 150 74 130 Q76 112 80 70"/></g>'+(marks[l]||'')+'</svg>';
+}
+function intro(){
+ app.innerHTML=BR+'<h1>Seu estilo e a sua <em>estrutura corporal</em></h1><p class="sub">Em cerca de 8 minutos, você descobre os seus 3 estilos mais marcantes e envia as suas medidas para a Luciana identificar a sua estrutura corporal.</p><div class="rule"></div>'+
+ '<p class="small" style="margin-top:0"><b>Parte 1:</b> quiz da Roda de Estilo, com 7 perguntas rápidas.<br><b>Parte 2:</b> guia de medidas e, se você quiser, uma foto.</p>'+
+ '<label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" placeholder="Como posso te chamar?" value="'+esc(S.nome)+'">'+
+ '<label for="tel">Seu WhatsApp com DDD</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="'+esc(S.tel)+'">'+
+ '<p class="hint">Usado apenas pela equipe da Luciana Rossetto para falar com você sobre o seu resultado.</p>'+
+ '<button class="btn" id="go">Começar</button><div class="msg" id="msg"></div>'+FT;
+ document.getElementById('nome').oninput=function(e){S.nome=e.target.value};
+ document.getElementById('tel').oninput=function(e){S.tel=e.target.value};
+ document.getElementById('go').onclick=function(){
+  var d=S.tel.replace(/\D/g,'');
+  if(!S.nome.trim()){document.getElementById('msg').textContent='Informe o seu nome para continuar.';return}
+  if(d.length<10||d.length>13){document.getElementById('msg').textContent='Informe o seu WhatsApp com DDD para continuar.';return}
+  go('q',0);
+ };
+}
+function quiz(){
+ var q=Q[S.i],pct=Math.round(S.i/Q.length*100);
+ var h=BR+'<div class="top"><button class="back" id="bk">Voltar</button><span>Parte 1 | '+(S.i+1)+' de '+Q.length+'</span></div><div class="prog"><i style="width:'+pct+'%"></i></div>'+
+ '<h2 class="q">'+esc(q.t)+'</h2><div class="opts">';
+ S.orders[S.i].forEach(function(k){h+='<button class="opt'+(S.ans[S.i]===k?' sel':'')+'" data-k="'+k+'">'+esc(q.o[k])+'</button>'});
+ h+='</div>'+FT;app.innerHTML=h;
+ document.getElementById('bk').onclick=function(){if(S.i>0)go('q',S.i-1);else go('intro')};
+ Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(el){
+  el.onclick=function(){S.ans[S.i]=el.getAttribute('data-k');el.classList.add('sel');setTimeout(function(){if(S.i+1>=Q.length)go('styles');else go('q',S.i+1)},220)};
+ });
+}
+function score(){
+ var sc={},bh={};Object.keys(ST).forEach(function(k){sc[k]=0;bh[k]=0});
+ S.ans.forEach(function(k,i){sc[k]++;if(Q[i].b)bh[k]++});
+ var arr=Object.keys(ST).map(function(k){return{k:k,s:sc[k],b:bh[k]}});
+ arr.sort(function(a,b){return b.s-a.s||b.b-a.b||(Math.random()<.5?-1:1)});
+ return arr.filter(function(x){return x.s>0}).slice(0,3);
+}
+function styles(){
+ if(!S.top)S.top=score();
+ var top=S.top,max=top[0].s,nome=S.nome.trim().split(' ')[0];
+ var h=BR+'<span class="tag">PARTE 1 CONCLUÍDA</span><h1>'+esc(nome)+', seus estilos <em>mais marcantes</em></h1><p class="sub">A maioria das mulheres transita por até 3 estilos. Eles são a base do trabalho de imagem na consultoria.</p>';
+ top.forEach(function(x,i){var st=ST[x.k];
+  h+='<div class="card"><div class="rank"><div class="num">'+(i+1)+'</div><div style="flex:1"><h3>'+st.n+'</h3><div class="words">'+st.w+'</div><div class="bar"><i style="width:'+Math.round(x.s/max*100)+'%"></i></div><div class="small">'+x.s+' de '+Q.length+' respostas</div></div></div></div>';});
+ h+='<p class="small" style="margin-top:18px">Falta a parte 2: as suas medidas, para a Luciana identificar a sua estrutura corporal.</p><button class="btn" id="nx">Continuar para a parte 2</button><button class="btn alt" id="redo">Refazer o quiz</button>'+FT;
+ app.innerHTML=h;
+ document.getElementById('nx').onclick=function(){go('prep')};
+ document.getElementById('redo').onclick=function(){S.ans=[];S.top=null;resetOrders();go('q',0)};
+}
+function prep(){
+ app.innerHTML=BR+'<span class="tag">PARTE 2</span><h2>Antes de <em>medir</em></h2><p class="sub" style="margin-top:6px">Precisamos de 6 medidas. Não existe corpo errado: existem proporções diferentes, e conhecê-las ajuda a escolher roupas que vistam bem você.</p>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Você vai precisar de</p><ul class="list"><li>Uma fita métrica flexível (de costureira)</li><li>Alguém para ajudar, principalmente nos ombros</li><li>Roupa íntima ou roupa justa e fina</li><li>Um espelho, se possível</li></ul></div>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Como medir</p><ul class="list"><li>Fique em pé, relaxada, com os pés juntos</li><li>A fita fica rente ao corpo, sem apertar e sem folgar</li><li>A fita deve ficar paralela ao chão</li><li>Todas as medidas são em centímetros</li></ul><p class="tip">Sem fita métrica? Use um barbante e depois estique-o sobre uma régua ou trena.</p></div>'+
+ '<button class="btn" id="go">Começar as medidas</button><button class="btn alt" id="bk">Voltar</button>'+FT;
+ document.getElementById('go').onclick=function(){go('m',0)};
+ document.getElementById('bk').onclick=function(){go('styles')};
+}
+function parse(s){var n=parseFloat(String(s).replace(',','.'));return isNaN(n)?null:n}
+function measure(){
+ var m=M[S.i],pct=Math.round(S.i/M.length*100);
+ app.innerHTML=BR+'<div class="top"><button class="back" id="bk">Voltar</button><span>Parte 2 | '+(S.i+1)+' de '+M.length+'</span></div><div class="prog"><i style="width:'+pct+'%"></i></div>'+
+ '<h2 style="margin:16px 0 4px">'+m.n+'</h2>'+
+ '<div class="card"><div class="row"><div class="fig">'+fig(m.lvl)+'</div><div><p class="how">'+esc(m.how)+'</p></div></div><p class="tip">'+esc(m.tip)+'</p></div>'+
+ '<label for="val">Sua medida</label><div class="unit"><input id="val" inputmode="decimal" placeholder="Ex.: 92" value="'+esc(S.v[m.k]||'')+'"><span>cm</span></div>'+
+ '<div class="msg" id="msg"></div><button class="btn" id="nx">'+(S.i===M.length-1?'Continuar':'Próxima medida')+'</button>'+FT;
+ var inp=document.getElementById('val');
+ document.getElementById('bk').onclick=function(){if(S.i===0)go('prep');else go('m',S.i-1)};
+ document.getElementById('nx').onclick=function(){
+  var n=parse(inp.value);
+  if(n===null||n<m.lo||n>m.hi){document.getElementById('msg').textContent='Confira o valor. Informe a medida em centímetros, entre '+m.lo+' e '+m.hi+'.';return}
+  S.v[m.k]=String(n).replace('.',',');
+  if(S.i+1>=M.length)go('foto');else go('m',S.i+1);
+ };
+}
+function foto(){
+ app.innerHTML=BR+'<div class="top"><button class="back" id="bk">Voltar</button><span>Opcional</span></div><div class="prog"><i style="width:100%"></i></div>'+
+ '<h2 style="margin:16px 0 4px">Uma foto <em>ajuda</em></h2><p class="sub" style="margin-top:6px">Com uma foto de frente, a Luciana enxerga melhor as suas proporções. Ela é opcional: se preferir, a análise é feita só pelas medidas.</p>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Como tirar a foto</p><ul class="list"><li>Corpo inteiro, de frente, em pé, com os braços soltos ao lado do corpo</li><li>Roupa justa e fina, como top e short de ginástica ou roupa íntima</li><li>Fundo liso e claro, com boa luz</li><li>Câmera na altura do quadril, com o celular reto, sem inclinar</li><li>Pés juntos e postura natural</li></ul><p class="tip">A foto será vista apenas pela equipe da Luciana, para a análise da sua estrutura corporal.</p></div>'+
+ '<button class="btn" id="y">Vou enviar uma foto</button><button class="btn alt" id="n">Prefiro não enviar foto</button>'+FT;
+ document.getElementById('bk').onclick=function(){go('m',M.length-1)};
+ document.getElementById('y').onclick=function(){S.foto='sim';go('sum')};
+ document.getElementById('n').onclick=function(){S.foto='nao';go('sum')};
+}
+function summary(){
+ var names=S.top.map(function(x,i){return(i+1)+') '+ST[x.k].n});
+ var rows=M.map(function(m){return '<tr><td>'+m.n+'</td><td>'+esc(S.v[m.k])+' cm</td></tr>'}).join('');
+ var txt='Olá! Fiz o quiz Estilo e Medidas.\nNome: '+S.nome.trim()+'\nWhatsApp: '+S.tel.trim()+'\nMeus 3 estilos mais marcantes: '+names.join(', ')+'.\nMedidas em cm:\n'+M.map(function(m){return m.n+': '+S.v[m.k]}).join('\n')+'\nFoto: '+(S.foto==='sim'?'vou enviar uma foto de frente em seguida.':'prefiro não enviar foto.');
+ var wa='https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt);
+ var nome=S.nome.trim().split(' ')[0];
+ app.innerHTML=BR+'<h1>Obrigada, <em>'+esc(nome)+'</em></h1><p class="sub">Confira o seu resumo. Se algo estiver errado, volte e corrija antes de enviar.</p>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Seus 3 estilos mais marcantes</p><p style="margin-top:6px">'+S.top.map(function(x,i){return (i+1)+'. '+ST[x.k].n}).join('<br>')+'</p></div>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Suas medidas</p><table class="sum">'+rows+'</table></div>'+
+ '<p class="tip" style="margin-top:14px">Falta só o último passo: toque no botão abaixo e envie a mensagem no WhatsApp. Só assim o seu resultado chega até a Luciana.'+(S.foto==='sim'?' Depois de enviar, anexe a sua foto na mesma conversa.':'')+'</p>'+
+ '<a class="btn" href="'+wa+'" target="_blank" rel="noopener">Enviar meu resultado para a Luciana</a>'+
+ '<button class="btn alt" id="ed">Corrigir uma medida</button>'+FT;
+ document.getElementById('ed').onclick=function(){go('m',0)};
+}
+function render(){
+ window.scrollTo(0,0);
+ if(S.st==='intro')intro();else if(S.st==='q')quiz();else if(S.st==='styles')styles();else if(S.st==='prep')prep();else if(S.st==='m')measure();else if(S.st==='foto')foto();else summary();
+}
+render();
+})();
+</script>
+</body>
+</html>
