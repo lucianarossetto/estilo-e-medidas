@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de Imagem | Luciana Rossetto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#6E0734;--vinho2:#8A1B49;--dour:#B49557;--creme:#FAF7F2;--bege:#EDE2D6;--graf:#2B2426}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--creme);color:var(--graf);font-family:'Raleway',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding:22px 20px 40px}
+.brand{text-align:center;font-size:11px;letter-spacing:5px;color:var(--dour);font-weight:600;margin:6px 0 18px}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--vinho);line-height:1.2}
+h1{font-size:32px}h2{font-size:26px}
+h1 em,h2 em{font-style:italic;color:var(--dour)}
+p{line-height:1.55;font-size:16px}
+.sub{color:#5a4a4f;margin-top:10px}
+.rule{width:60px;height:2px;background:var(--dour);margin:20px 0}
+label,.lbl{display:block;font-weight:600;font-size:15px;margin:22px 0 8px;color:var(--vinho);line-height:1.4}
+.opc{font-weight:500;color:#8a7a7f;font-size:13px}
+input[type=text],input[type=tel],input[type=email],input:not([type]),textarea,select{width:100%;padding:13px 14px;border:1.5px solid #d9c9bb;border-radius:12px;font-size:17px;background:#fff;font-family:inherit;color:var(--graf)}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--vinho)}
+.hint{font-size:13px;color:#6b5a60;margin-top:7px;line-height:1.5}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:999px;padding:16px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;background:var(--vinho);color:#fff;margin-top:22px}
+.btn.alt{background:transparent;color:var(--vinho);border:1.5px solid var(--vinho);margin-top:12px}
+.btn:active{transform:scale(.99)}
+.msg{color:#a3162f;font-size:14px;margin-top:12px;min-height:18px;line-height:1.4}
+.prog{height:5px;background:var(--bege);border-radius:5px;overflow:hidden;margin:2px 0 8px}
+.prog i{display:block;height:100%;background:var(--vinho);width:0;transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6b5a60}
+.back{background:none;border:0;color:var(--vinho);font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;padding:6px 0}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{width:100%;text-align:left;background:#fff;border:1.5px solid #e2d4c6;border-radius:14px;padding:13px 15px;font-size:15px;line-height:1.4;font-family:inherit;color:var(--graf);cursor:pointer;transition:.15s}
+.opt.sel{background:var(--vinho);color:#fff;border-color:var(--vinho)}
+.card{background:#fff;border:1.5px solid #e2d4c6;border-radius:18px;padding:18px;margin-top:16px}
+.card h3{font-family:'Playfair Display',serif;font-weight:500;font-size:21px;color:var(--vinho);margin-bottom:6px}
+.tip{font-size:13.5px;color:#5a4a4f;margin-top:10px;line-height:1.5}
+ul.list{margin:10px 0 0 18px}ul.list li{margin:6px 0;line-height:1.5;font-size:15px}
+.unit{display:flex;align-items:center;gap:10px}.unit input{flex:1}.unit span{font-weight:600;color:var(--vinho);min-width:26px}
+.chk{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #e2d4c6;border-radius:14px;padding:12px 14px;margin-top:9px;cursor:pointer;font-size:15px;line-height:1.45}
+.chk input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:var(--vinho)}
+.chk.on{border-color:var(--vinho)}
+.chk b{color:var(--vinho)}
+.tag{display:inline-block;font-size:11px;letter-spacing:2px;color:var(--dour);font-weight:600;margin-bottom:6px}
+.steps{counter-reset:s;list-style:none;margin-top:12px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid #eee2d6;font-size:15px}
+.steps li:before{content:counter(s);font-family:'Playfair Display',serif;font-style:italic;color:var(--dour);font-size:22px;width:24px;flex-shrink:0}
+.rank{display:flex;gap:14px;align-items:flex-start;margin-top:10px}
+.num{font-family:'Playfair Display',serif;font-style:italic;font-size:40px;color:var(--dour);line-height:1;width:30px;flex-shrink:0}
+.words{font-size:14px;color:var(--vinho2);font-weight:600;margin:2px 0 4px}
+.sumsec{margin-top:14px}
+.sumsec h4{font-size:12px;letter-spacing:2px;color:var(--dour);margin-bottom:4px}
+.sumsec p{font-size:14px;white-space:pre-wrap;line-height:1.5}
+.ok{color:#2f6b3a;font-size:14px;margin-top:10px;min-height:18px}
+.foot{text-align:center;font-size:12px;color:#8a7a7f;margin-top:30px;letter-spacing:.5px}
+details.how{margin-top:8px;font-size:13.5px;color:#5a4a4f;line-height:1.5}
+details.how summary{cursor:pointer;color:var(--vinho2);font-weight:600}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+(function(){
+var WHATS='5511999683011';
+var KEY='lr_ficha_imagem_v1';
+
+/* ---------- Roda de Estilo (mesmo quiz do Estilo e Medidas) ---------- */
+var ST={
+ N:{n:'Natural',w:'Essencialismo, espontaneidade, naturalidade e conforto'},
+ P:{n:'Ponderada',w:'Atemporalidade, discrição, segurança e adequação'},
+ S:{n:'Sofisticada',w:'Refinamento, exclusividade, equilíbrio e perfeição'},
+ O:{n:'Nostálgica',w:'Gentileza, leveza, sensibilidade e acessibilidade'},
+ I:{n:'Inovadora',w:'Ousadia, fashion e o novo'},
+ C:{n:'Contemporânea',w:'Versatilidade, casualidade, atualidade e praticidade'},
+ T:{n:'Teatral',w:'Cosmopolita, dramaticidade, firmeza e impacto'},
+ J:{n:'Jovial',w:'Prazer, vivacidade, descontração e diversão'},
+ A:{n:'Artística',w:'Unicidade, expressividade, criatividade e originalidade'},
+ G:{n:'Glamourosa',w:'Magnetismo, exuberância, vaidade e sensualidade'}
+};
+var Q=[
+ {t:'Quando penso nas minhas roupas...',b:0,o:{N:'Adoro peças básicas, modelagens soltas e confortáveis',P:'Adoro usar alfaiataria clássica',S:'Adoro usar roupas exclusivas de grife',O:'Adoro usar peças que tenham um significado importante para mim',I:'Adoro usar peças inspiradas na temporada',C:'Adoro combinar peças básicas com peças da moda validada',T:'Adoro peças estruturadas, geométricas e oversized',J:'Adoro usar camisetas com estampas divertidas',A:'Adoro misturar peças diferentes e usá-las de uma maneira nada convencional',G:'Adoro usar peças justas e com brilho'}},
+ {t:'Nas cores, eu...',b:0,o:{N:'Uso cores básicas e neutras',P:'Uso cores neutras e combinações discretas',S:'Uso looks monocromáticos ou bicolores',O:'Uso cores em tons pastel',I:'Uso as cores recém-lançadas nos desfiles de moda',C:'Combino cores básicas e neutras com cores da moda',T:'Uso cores contrastantes no meu look',J:'Uso cores vibrantes',A:'Uso diversas cores e combino elas do meu jeito',G:'Uso cores chamativas, brilhantes e metalizadas'}},
+ {t:'Nos acessórios, eu...',b:0,o:{N:'Quase não uso acessórios',P:'Uso joias ou semijoias discretas, clássicas e de qualidade',S:'Uso joias ou semijoias exclusivas e de grife',O:'Uso acessórios delicados',I:'Uso acessórios recém-lançados nos desfiles de moda',C:'Uso acessórios práticos e modernos',T:'Uso poucos acessórios, porém grandes e impactantes',J:'Uso acessórios divertidos e coloridos',A:'Uso acessórios de estilos diferentes de maneira singular',G:'Uso acessórios chamativos, barulhentos e com brilho'}},
+ {t:'Na hora de escolher, eu...',b:0,o:{N:'Priorizo roupas básicas, simples e confortáveis',P:'Priorizo roupas clássicas e atemporais',S:'Priorizo roupas sofisticadas e exclusivas',O:'Priorizo roupas com detalhes sutis',I:'Priorizo roupas da última tendência da moda',C:'Priorizo roupas versáteis e atuais',T:'Priorizo roupas assimétricas e desproporcionais',J:'Priorizo roupas divertidas e confortáveis',A:'Priorizo combinar minhas roupas de uma forma criativa e diferente',G:'Priorizo roupas que destacam as formas do meu corpo'}},
+ {t:'Quando as pessoas olham para mim, eu transpareço...',b:1,o:{N:'Simplicidade e informalidade',P:'Seriedade e formalidade',S:'Requinte e status',O:'Suavidade e acessibilidade',I:'Inovação e ousadia',C:'Praticidade e modernidade',T:'Firmeza e distanciamento',J:'Jovialidade e diversão',A:'Criatividade e originalidade',G:'Glamour e sensualidade'}},
+ {t:'Se eu tivesse que me descrever...',b:1,o:{N:'Sou informal, espontânea e desapegada',P:'Sou séria, discreta e organizada',S:'Sou perfeccionista, seletiva e impecável',O:'Sou amigável, atenciosa e compreensiva',I:'Sou antenada, arrojada e fashion',C:'Sou ativa, prática e moderna',T:'Sou firme, impetuosa e audaciosa',J:'Sou descontraída, alegre e lúdica',A:'Sou expressiva, excêntrica e fora do padrão',G:'Sou atraente, confiante e valiosa'}},
+ {t:'Qual palavra mais combina com você?',b:1,o:{N:'Naturalidade',P:'Discrição',S:'Refinamento',O:'Gentileza',I:'Ousadia',C:'Versatilidade',T:'Impacto',J:'Diversão',A:'Criatividade',G:'Magnetismo'}}
+];
+
+/* ---------- Etapas da ficha ----------
+ tipos: t texto curto, ta texto longo, one escolha única, many várias, cm medida, chk lista de fotos
+ r:1 obrigatória */
+var P=[
+ {id:'voce',tag:'ETAPA 1',t:'Sobre <em>você</em>',s:'Comece pelo essencial. Estas informações ajudam a Luciana a conhecer a mulher por trás das roupas.',f:[
+  {k:'idade',l:'Idade',ty:'t',r:1,ph:'Ex.: 47'},
+  {k:'cidade',l:'Cidade e estado onde mora e trabalha',ty:'t',r:1},
+  {k:'prof',l:'Profissão atual e área de atuação',ty:'t',r:1,ph:'Ex.: advogada, área trabalhista'},
+  {k:'formato',l:'Formato de trabalho',ty:'one',r:1,o:['Presencial','Híbrido','Home office','Não trabalho fora no momento']},
+  {k:'civil',l:'Estado civil',ty:'t'},
+  {k:'filhos',l:'Tem filhos? Se sim, quantos e quais as idades?',ty:'t'},
+  {k:'conheceu',l:'Como conheceu a Luciana?',ty:'one',o:['Instagram','TikTok','Facebook','Indicação','Grupo de WhatsApp','Palestra ou evento','Outro']}
+ ]},
+ {id:'rotina',tag:'ETAPA 2',t:'Seu momento e a sua <em>rotina</em>',s:'A roupa precisa conversar com a vida que você leva hoje.',f:[
+  {k:'momento',l:'Descreva brevemente o momento de vida que você está vivendo hoje',ty:'ta',r:1},
+  {k:'ambientes',l:'Em quais ambientes você mais circula durante a semana?',ty:'many',r:1,o:['Escritório formal','Escritório casual','Home office','Reuniões com clientes','Atendimento ao público','Eventos corporativos','Eventos sociais e festas','Atividades com filhos e família','Academia','Restaurantes e encontros','Viagens','Outro']},
+  {k:'trabalho',l:'Como é a sua rotina de trabalho? Com quem você se relaciona (clientes, equipe, diretoria, pacientes...)?',ty:'ta'},
+  {k:'compromissos',l:'Quais são os seus principais compromissos pessoais, profissionais e sociais?',ty:'ta'},
+  {k:'horas',l:'Quanto tempo por dia você dedica a si mesma?',ty:'t',ph:'Ex.: 1 hora, 3 vezes por semana'},
+  {k:'duvida',l:'Em quais ambientes você tem mais dúvida na hora de se vestir?',ty:'ta',r:1}
+ ]},
+ {id:'imagem',tag:'ETAPA 3',t:'Sua imagem <em>hoje</em>',s:'Não existe resposta certa. Quanto mais sincera, mais certeira será a análise.',f:[
+  {k:'sente',l:'Como você se sente em relação à sua imagem hoje?',ty:'ta',r:1},
+  {k:'percebida',l:'Como você acredita que a sua imagem é percebida pelas pessoas?',ty:'ta',r:1},
+  {k:'gostaria',l:'Como você gostaria de ser percebida a partir da sua imagem?',ty:'ta',r:1},
+  {k:'comunica',l:'Hoje, a sua imagem comunica mais:',ty:'one',o:['Autoridade','Proximidade','Elegância','Neutralidade','Não sei dizer']},
+  {k:'diferenca',l:'Existe diferença entre quem você é por dentro e o que a sua imagem comunica por fora?',ty:'ta'},
+  {k:'diaadia',l:'Como você se sente ao se vestir no dia a dia? Quais são os maiores desafios ao montar uma composição?',ty:'ta',r:1},
+  {k:'atrapalha',l:'Existe alguma situação em que a sua imagem atrapalha ou não representa você?',ty:'ta'},
+  {k:'evitou',l:'Você já evitou oportunidades, eventos ou fotos por insegurança com a sua imagem?',ty:'one',o:['Sim, com frequência','Algumas vezes','Não']},
+  {k:'impacto',l:'No seu ambiente profissional, a imagem tem impacto nos seus resultados?',ty:'one',o:['Sim','Em parte','Não','Não sei dizer']},
+  {k:'maturidade',l:'A sua imagem acompanha a maturidade e a experiência que você já conquistou?',ty:'one',o:['Sim','Em parte','Não']}
+ ]},
+ {id:'objetivos',tag:'ETAPA 4',t:'O que você <em>busca</em>',s:'Aqui definimos juntas o ponto de chegada.',f:[
+  {k:'motivo',l:'O que motivou você a buscar a consultoria neste momento?',ty:'ta',r:1},
+  {k:'transformar',l:'O que você espera transformar ou ajustar?',ty:'ta',r:1},
+  {k:'final',l:'Como você gostaria de se sentir ao concluir o processo?',ty:'ta',r:1},
+  {k:'ajuda',l:'Em quais aspectos você sente que precisa de mais ajuda?',ty:'many',o:['Estilo pessoal','Combinar as peças','Cores que me valorizam','Modelagens para o meu corpo','Guarda-roupa estratégico','Compras mais inteligentes','Acessórios','Imagem profissional','Eventos e ocasiões','Organização do armário','Confiança pessoal']},
+  {k:'antes',l:'Você já fez consultoria de imagem, estilo ou coloração antes? Se sim, como foi?',ty:'ta'}
+ ]},
+ {id:'quiz',quiz:1},
+ {id:'refs',tag:'ETAPA 6',t:'Suas <em>referências</em>',s:'O que você admira também revela quem você é.',f:[
+  {k:'busca',l:'Você costuma buscar referências de estilo? Onde?',ty:'t',ph:'Ex.: Instagram, Pinterest, revistas, pessoas próximas'},
+  {k:'admira',l:'Existe alguém cuja imagem você admira? O que exatamente chama a sua atenção?',ty:'ta'},
+  {k:'gosto',l:'Conte sobre o seu gosto pessoal e a sua personalidade: o que você ama vestir, o que não usaria de jeito nenhum e o que mais quer trabalhar neste processo',ty:'ta',r:1}
+ ]},
+ {id:'cores',tag:'ETAPA 7',t:'Você e as <em>cores</em>',s:'Estas respostas complementam as fotos de rosto que você vai enviar.',f:[
+  {k:'c_usa',l:'Quais cores você mais usa hoje?',ty:'t',r:1},
+  {k:'c_evita',l:'Quais cores você evita? Por quê?',ty:'t'},
+  {k:'c_ama',l:'Existe alguma cor que você ama, mas sente que não fica bem em você?',ty:'t'},
+  {k:'c_armario',l:'Qual é a cor predominante no seu guarda-roupa?',ty:'t'},
+  {k:'c_preto',l:'Com que frequência você usa preto?',ty:'one',o:['Quase sempre','Com frequência','Algumas vezes','Raramente']},
+  {k:'c_metal',l:'Qual metal você sente que combina mais com você?',ty:'one',o:['Dourado','Prateado','Os dois','Não sei']},
+  {k:'c_elogio',l:'Você já recebeu elogios usando alguma cor? Qual?',ty:'t'},
+  {k:'c_confiante',l:'Qual cor faz você se sentir mais bonita ou confiante?',ty:'t'},
+  {k:'c_apagada',l:'Qual cor faz você se sentir apagada, cansada ou desconfortável?',ty:'t'},
+  {k:'c_trabalho',l:'O seu trabalho exige alguma cor ou uniforme?',ty:'t'},
+  {k:'c_compra',l:'Quando compra uma roupa, você escolhe primeiro pela:',ty:'one',o:['Cor','Modelagem','Tecido','Preço','Marca']},
+  {k:'c_analise',l:'Já fez análise de coloração pessoal? Se sim, há quanto tempo e qual foi o resultado?',ty:'t'}
+ ]},
+ {id:'corpo',tag:'ETAPA 8',t:'Seu corpo e o seu <em>conforto</em>',s:'O corpo de hoje merece ser vestido com cuidado e intenção.',f:[
+  {k:'valorizar',l:'Qual parte do seu corpo você gosta de valorizar?',ty:'t',r:1},
+  {k:'evidenciar',l:'Existe alguma parte que você prefere não evidenciar?',ty:'t'},
+  {k:'limitacao',l:'Você tem alguma limitação física ou sensorial que interfere nas suas escolhas? (sensibilidade a tecidos, salto, modelagens específicas)',ty:'ta'},
+  {k:'calc_gosta',l:'Quais calçados você mais gosta de usar e por quê?',ty:'t'},
+  {k:'calc_nao',l:'Quais calçados você não usa e por quê?',ty:'t'},
+  {k:'oculos',l:'Você usa óculos?',ty:'one',o:['Por necessidade','Como acessório de imagem','Os dois','Não uso']}
+ ]},
+ {id:'armario',tag:'ETAPA 9',t:'Seu <em>guarda-roupa</em>',s:'Antes de comprar, olhamos com carinho para o que já existe.',f:[
+  {k:'g_define',l:'Como você define o seu guarda-roupa hoje?',ty:'one',r:1,o:['Funcional','Excessivo','Limitado','Desconectado de quem eu sou','Tenho peças boas, mas não sei combinar']},
+  {k:'g_comb',l:'Você sente que tem muitas peças e poucas combinações?',ty:'one',o:['Sim','Às vezes','Não']},
+  {k:'g_evita',l:'Quais peças você evita usar, mesmo estando em bom estado?',ty:'t'},
+  {k:'g_compra',l:'Você costuma comprar por:',ty:'many',o:['Necessidade','Impulso','Falta de opção','Promoção','Para uma ocasião específica']},
+  {k:'g_acess',l:'Quais acessórios você mais usa no dia a dia?',ty:'t'},
+  {k:'g_bolsas',l:'Quais modelos de bolsa atendem melhor à sua rotina?',ty:'t'}
+ ]},
+ {id:'medidas',tag:'ETAPA 10',t:'Dados e <em>medidas</em>',s:'Use uma fita métrica flexível, em pé, relaxada, com roupa justa e fina. A fita fica rente ao corpo, sem apertar. Se possível, peça ajuda a alguém. Todas as medidas em centímetros.',f:[
+  {k:'m_altura',l:'Altura',ty:'cm',r:1,lo:120,hi:220,how:'Em pé, descalça, encostada na parede. Marque o ponto mais alto da cabeça e meça do chão até a marca.'},
+  {k:'m_roupa',l:'Numeração de roupas',ty:'t',r:1,ph:'Ex.: 40 ou M'},
+  {k:'m_calcado',l:'Numeração de calçados',ty:'t',r:1,ph:'Ex.: 36'},
+  {k:'m_ombros',l:'Ombros, circunferência',ty:'cm',r:1,lo:60,hi:180,how:'Passe a fita ao redor dos dois ombros, na parte mais larga, com os braços soltos ao lado do corpo.'},
+  {k:'m_busto',l:'Busto',ty:'cm',r:1,lo:60,hi:180,how:'Ao redor do tórax, na parte mais volumosa do busto, com a fita paralela ao chão. Use um sutiã comum.'},
+  {k:'m_cintura',l:'Cintura',ty:'cm',r:1,lo:45,hi:180,how:'Ao redor da parte mais fina do tronco, um pouco acima do umbigo. Respire normalmente, sem encolher a barriga.'},
+  {k:'m_abdomen',l:'Abdômen',ty:'cm',lo:45,hi:190,how:'Ao redor da barriga, na altura do umbigo. Se for igual à cintura, repita o valor.'},
+  {k:'m_quadril',l:'Quadril',ty:'cm',r:1,lo:60,hi:200,how:'Ao redor da parte mais larga do quadril, incluindo o bumbum, com os pés juntos.'},
+  {k:'m_cintpes',l:'Comprimento da cintura até os pés',ty:'cm',r:1,lo:60,hi:150,how:'Descalça, da linha da cintura até o chão, pela lateral do corpo.'},
+  {k:'m_cintcab',l:'Comprimento da cintura até o topo da cabeça',ty:'cm',r:1,lo:40,hi:110,how:'Da linha da cintura até o ponto mais alto da cabeça. Dica: altura menos a medida anterior.'}
+ ]},
+ {id:'fotos',tag:'ETAPA 11',t:'Suas <em>fotografias</em>',s:'Marque as fotos que você vai enviar. Depois de enviar a ficha, mande as fotos na mesma conversa do WhatsApp, nesta ordem, escrevendo o número de cada uma.',fotos:1,f:[
+  {k:'f_cor',l:'Fotos para análise de cores',ty:'chk',intro:'Durante o dia, perto de uma janela, com luz natural indireta. Sem filtro, sem modo beleza e sem luz artificial direta. Rosto limpo, sem maquiagem, cabelo preso ou afastado do rosto e sem acessórios.',o:['Rosto de frente, bem próximo, expressão neutra','Rosto em ângulo de 45 graus para o lado direito','Rosto em ângulo de 45 graus para o lado esquerdo','Rosto sorrindo','Olhos bem de perto','Cabelo solto, em luz natural','Meio corpo, de frente, em luz natural','Foto extra perto da janela, se a Luciana pedir para confirmar pele, olhos e contraste']},
+  {k:'f_corpo',l:'Fotos para estrutura corporal e proporções',ty:'chk',intro:'Roupa justa ao corpo (top e legging ou roupa de ginástica), fundo liso e claro. Câmera reta, na altura do centro do corpo, sem fotografar de cima para baixo ou de baixo para cima.',o:['Corpo inteiro, de frente','Corpo inteiro, perfil direito','Corpo inteiro, perfil esquerdo','Corpo inteiro, de costas','Tronco de frente, mostrando ombros, busto e cintura','Tronco de perfil','Pés vistos de cima']},
+  {k:'f_arm',l:'Fotos do seu guarda-roupa e acervo',ty:'chk',intro:'Pode fotografar as peças esticadas na cama ou penduradas, com boa luz. Várias peças por foto ajudam a ganhar tempo.',o:['10 partes de baixo (calças, saias, shorts)','30 partes de cima (blusas, camisas, camisetas)','Acessórios: colares, anéis, pulseiras e brincos','6 bolsas','6 sapatos e cintos','6 terceiras peças: jaquetas, blazers, coletes, lenços, trench coat, suéter']},
+  {k:'f_ref',l:'Suas referências visuais',ty:'chk',intro:'Podem ser prints do Instagram ou do Pinterest.',o:['5 fotos de composições que você usaria','5 imagens de composições que você admira, mas não sabe se funcionariam em você']}
+ ]},
+ {id:'fim',tag:'ETAPA 12',t:'Para <em>finalizar</em>',s:'Só mais um passo.',f:[
+  {k:'extra',l:'Existe mais alguma coisa que você gostaria que a Luciana soubesse?',ty:'ta'},
+  {k:'aut',l:'Autorização',ty:'one',r:1,o:['Autorizo a equipe da Luciana Rossetto a usar as minhas respostas e fotos somente para a minha análise de imagem']}
+ ]}
+];
+
+var app=document.getElementById('app');
+var S={st:'intro',i:0,qi:0,v:{},ans:[],orders:[]};
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.v){S.v=d.v;S.ans=d.ans||[];S.orders=d.orders||[]}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:S.v,ans:S.ans,orders:S.orders}))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+load();
+if(!S.orders.length)Q.forEach(function(q,k){S.orders[k]=shuf(Object.keys(q.o))});
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+var BR='<div class="brand">LUCIANA ROSSETTO</div>';
+var FT='<div class="foot">Metodologia francesa | +20 anos no corporativo<br>Elegância não é sorte, é método.</div>';
+var TOTAL=P.length+Q.length-1;
+function stepNo(){var n=0;for(var j=0;j<S.i;j++)n+=P[j].quiz?Q.length:1;return n+(P[S.i]&&P[S.i].quiz?S.qi:0)}
+function go(st,i,qi){S.st=st;S.i=i||0;S.qi=qi||0;save();render()}
+function first(){return (S.v.nome||'').trim().split(' ')[0]}
+
+function intro(){
+ var tem=Object.keys(S.v).length>2;
+ app.innerHTML=BR+'<h1>Sua <em>Ficha de Imagem</em></h1><p class="sub">Este é o ponto de partida da sua consultoria. Com as suas respostas, medidas e fotos, a Luciana prepara a análise de estilo, cores, estrutura corporal e guarda-roupa feita para você.</p><div class="rule"></div>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Como funciona</p><ol class="steps"><li>Perguntas sobre você, rotina, imagem e objetivos</li><li>Quiz da Roda de Estilo</li><li>Cores, corpo e guarda-roupa</li><li>Medidas com passo a passo</li><li>Lista das fotos e envio pelo WhatsApp</li></ol><p class="tip">Leva cerca de 25 minutos, sem contar as fotos. As respostas ficam salvas neste aparelho: se precisar parar, é só abrir o link de novo e continuar.</p></div>'+
+ '<label for="nome">Seu nome completo</label><input id="nome" autocomplete="name" value="'+esc(S.v.nome)+'">'+
+ '<label for="tel">Seu WhatsApp com DDD</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="'+esc(S.v.tel)+'">'+
+ '<label for="email">Seu e-mail <span class="opc">(opcional)</span></label><input id="email" type="email" autocomplete="email" value="'+esc(S.v.email)+'">'+
+ '<label for="serv">Qual serviço você contratou?</label><select id="serv"><option value="">Escolha uma opção</option>'+
+ ['Consultoria de Imagem Completa','Coloração Pessoal','Consultoria de Eventos e Viagens','Acompanhamento de Imagem','Consultoria de Imagem em Grupo','Ainda vou decidir com a equipe'].map(function(o){return '<option'+(S.v.serv===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'+
+ '<button class="btn" id="go">'+(tem?'Continuar de onde parei':'Começar')+'</button>'+(tem?'<button class="btn alt" id="novo">Começar do zero</button>':'')+'<div class="msg" id="msg"></div>'+FT;
+ ['nome','tel','email','serv'].forEach(function(k){var el=document.getElementById(k);el.oninput=el.onchange=function(){S.v[k]=el.value;save()}});
+ document.getElementById('go').onclick=function(){
+  var d=(S.v.tel||'').replace(/\D/g,''),m=document.getElementById('msg');
+  if(!(S.v.nome||'').trim()){m.textContent='Informe o seu nome para continuar.';return}
+  if(d.length<10||d.length>13){m.textContent='Informe o seu WhatsApp com DDD para continuar.';return}
+  if(!S.v.serv){m.textContent='Escolha o serviço contratado.';return}
+  go('p',0);
+ };
+ var nv=document.getElementById('novo');
+ if(nv)nv.onclick=function(){if(confirm('Apagar as respostas salvas neste aparelho e começar do zero?')){try{localStorage.removeItem(KEY)}catch(e){}S.v={};S.ans=[];S.orders=[];Q.forEach(function(q,k){S.orders[k]=shuf(Object.keys(q.o))});go('intro')}};
+}
+
+function head(lbl){var pct=Math.round(stepNo()/TOTAL*100);return BR+'<div class="top"><button class="back" id="bk">Voltar</button><span>'+lbl+'</span></div><div class="prog"><i style="width:'+pct+'%"></i></div>'}
+
+function field(f){
+ var v=S.v[f.k],h='',op=f.r?'':' <span class="opc">(opcional)</span>';
+ if(f.ty==='t')return '<label for="'+f.k+'">'+esc(f.l)+op+'</label><input id="'+f.k+'" data-k="'+f.k+'" placeholder="'+esc(f.ph||'')+'" value="'+esc(v)+'">';
+ if(f.ty==='ta')return '<label for="'+f.k+'">'+esc(f.l)+op+'</label><textarea id="'+f.k+'" data-k="'+f.k+'">'+esc(v)+'</textarea>';
+ if(f.ty==='cm')return '<div class="card" style="padding:14px 16px"><label for="'+f.k+'" style="margin:0 0 8px">'+esc(f.l)+op+'</label><div class="unit"><input id="'+f.k+'" data-k="'+f.k+'" inputmode="decimal" placeholder="Ex.: 92" value="'+esc(v)+'"><span>cm</span></div><details class="how"><summary>Como medir</summary>'+esc(f.how)+'</details></div>';
+ if(f.ty==='one'||f.ty==='many'){
+  var sel=f.ty==='many'?(v||[]):[v];
+  h='<div class="lbl">'+esc(f.l)+op+(f.ty==='many'?' <span class="opc">Pode marcar mais de uma.</span>':'')+'</div><div class="opts" data-g="'+f.k+'" data-ty="'+f.ty+'">';
+  f.o.forEach(function(o){h+='<button type="button" class="opt'+(sel.indexOf(o)>-1?' sel':'')+'" data-o="'+esc(o)+'">'+esc(o)+'</button>'});
+  return h+'</div>';
+ }
+ if(f.ty==='chk'){
+  var ch=v||[];
+  h='<div class="card"><h3>'+esc(f.l)+'</h3><p class="tip" style="margin-top:0">'+esc(f.intro)+'</p>';
+  f.o.forEach(function(o,ix){var on=ch.indexOf(ix)>-1;h+='<label class="chk'+(on?' on':'')+'"><input type="checkbox" data-c="'+f.k+'" data-ix="'+ix+'"'+(on?' checked':'')+'><span>'+esc(o)+'</span></label>'});
+  return h+'</div>';
+ }
+}
+function bind(){
+ Array.prototype.forEach.call(app.querySelectorAll('[data-k]'),function(el){el.oninput=function(){S.v[el.getAttribute('data-k')]=el.value;save()}});
+ Array.prototype.forEach.call(app.querySelectorAll('.opts[data-g]'),function(g){
+  var k=g.getAttribute('data-g'),many=g.getAttribute('data-ty')==='many';
+  Array.prototype.forEach.call(g.querySelectorAll('.opt'),function(b){b.onclick=function(){
+   var o=b.getAttribute('data-o');
+   if(many){var a=S.v[k]||[],ix=a.indexOf(o);if(ix>-1){a.splice(ix,1);b.classList.remove('sel')}else{a.push(o);b.classList.add('sel')}S.v[k]=a}
+   else{S.v[k]=o;Array.prototype.forEach.call(g.querySelectorAll('.opt'),function(x){x.classList.toggle('sel',x===b)})}
+   save();
+  }});
+ });
+ Array.prototype.forEach.call(app.querySelectorAll('[data-c]'),function(c){c.onchange=function(){
+  var k=c.getAttribute('data-c'),ix=+c.getAttribute('data-ix'),a=S.v[k]||[],p=a.indexOf(ix);
+  if(c.checked&&p<0)a.push(ix);if(!c.checked&&p>-1)a.splice(p,1);a.sort(function(x,y){return x-y});S.v[k]=a;c.parentNode.classList.toggle('on',c.checked);save();
+ }});
+}
+function num(s){var n=parseFloat(String(s||'').replace(',','.'));return isNaN(n)?null:n}
+function check(pg){
+ for(var j=0;j<pg.f.length;j++){var f=pg.f[j],v=S.v[f.k];
+  if(f.ty==='cm'&&v!=null&&String(v).trim()!==''){var n=num(v);if(n===null||n<f.lo||n>f.hi)return 'Confira "'+f.l+'": informe em centímetros, entre '+f.lo+' e '+f.hi+'.'}
+  if(!f.r)continue;
+  if(f.ty==='many'?!(v&&v.length):!(v&&String(v).trim()))return 'Responda "'+f.l+'" para continuar.';
+ }
+ if(pg.fotos){var t=0;pg.f.forEach(function(f){t+=(S.v[f.k]||[]).length});if(!t)return 'Marque as fotos que você vai enviar.'}
+ return '';
+}
+function page(){
+ var pg=P[S.i];
+ if(pg.quiz)return quiz();
+ var h=head(pg.tag)+'<h2 style="margin:16px 0 4px">'+pg.t+'</h2><p class="sub" style="margin-top:6px">'+esc(pg.s)+'</p>';
+ pg.f.forEach(function(f){h+=field(f)});
+ if(pg.fotos)h+='<button class="btn alt" id="todas">Marcar todas as fotos</button>';
+ h+='<div class="msg" id="msg"></div><button class="btn" id="nx">'+(S.i===P.length-1?'Ver resumo':'Continuar')+'</button>'+FT;
+ app.innerHTML=h;bind();
+ var td=document.getElementById('todas');
+ if(td)td.onclick=function(){pg.f.forEach(function(f){S.v[f.k]=f.o.map(function(_,ix){return ix})});save();render()};
+ document.getElementById('bk').onclick=function(){if(S.i===0)go('intro');else if(P[S.i-1].quiz)go('p',S.i-1,Q.length-1);else go('p',S.i-1)};
+ document.getElementById('nx').onclick=function(){
+  var e=check(pg);if(e){document.getElementById('msg').textContent=e;return}
+  if(S.i+1>=P.length)go('sum');else go('p',S.i+1);
+ };
+}
+function quiz(){
+ var q=Q[S.qi],sel=S.ans[S.qi]||[];S.ans[S.qi]=sel;
+ var h=head('ETAPA 5 | Roda de Estilo '+(S.qi+1)+' de '+Q.length)+(S.qi===0?'<p class="tip" style="margin-top:12px">Escolha até 3 opções que mais combinam com você em cada pergunta. O resultado mostra os seus 3 estilos mais marcantes.</p>':'')+
+ '<h2 style="margin:16px 0 4px">'+esc(q.t)+'</h2><p class="hint" id="cnt" style="margin:0 0 14px"></p><div class="opts">';
+ S.orders[S.qi].forEach(function(k){h+='<button class="opt'+(sel.indexOf(k)>-1?' sel':'')+'" data-q="'+k+'">'+esc(q.o[k])+'</button>'});
+ h+='</div><div class="msg" id="msg"></div><button class="btn" id="nx">'+(S.qi===Q.length-1?'Ver meus estilos':'Próxima pergunta')+'</button>'+FT;
+ app.innerHTML=h;
+ function cnt(){document.getElementById('cnt').textContent='Escolhidas: '+sel.length+' de 3.'}cnt();
+ document.getElementById('bk').onclick=function(){if(S.qi>0)go('p',S.i,S.qi-1);else go('p',S.i-1)};
+ Array.prototype.forEach.call(app.querySelectorAll('[data-q]'),function(el){el.onclick=function(){
+  var k=el.getAttribute('data-q'),ix=sel.indexOf(k),m=document.getElementById('msg');
+  if(ix>-1){sel.splice(ix,1);el.classList.remove('sel');m.textContent=''}
+  else if(sel.length>=3){m.textContent='Você já escolheu 3. Toque em uma escolhida para retirá-la.';return}
+  else{sel.push(k);el.classList.add('sel');m.textContent=''}
+  cnt();save();
+ }});
+ document.getElementById('nx').onclick=function(){
+  if(!sel.length){document.getElementById('msg').textContent='Escolha pelo menos 1 opção.';return}
+  if(S.qi+1<Q.length)go('p',S.i,S.qi+1);else go('estilos',S.i);
+ };
+}
+function top3(){
+ var sc={},bh={};Object.keys(ST).forEach(function(k){sc[k]=0;bh[k]=0});
+ S.ans.forEach(function(a,i){(a||[]).forEach(function(k){sc[k]++;if(Q[i].b)bh[k]++})});
+ var arr=Object.keys(ST).map(function(k){return{k:k,s:sc[k],b:bh[k]}});
+ arr.sort(function(a,b){return b.s-a.s||b.b-a.b||a.k.localeCompare(b.k)});
+ return arr.filter(function(x){return x.s>0}).slice(0,3);
+}
+function estilos(){
+ var t=top3(),h=head('ETAPA 5 concluída')+'<h2 style="margin:16px 0 4px">'+esc(first())+', seus estilos <em>mais marcantes</em></h2><p class="sub">A maioria das mulheres transita por até 3 estilos. Eles serão a base do trabalho de imagem.</p><div class="card">';
+ t.forEach(function(x,i){h+='<div class="rank"><div class="num">'+(i+1)+'</div><div><div style="font-family:Playfair Display,serif;font-size:22px;color:var(--vinho)">'+ST[x.k].n+'</div><div class="words">'+ST[x.k].w+'</div></div></div>'});
+ h+='</div><button class="btn" id="nx">Continuar</button><button class="btn alt" id="redo">Refazer o quiz</button>'+FT;
+ app.innerHTML=h;
+ document.getElementById('bk').onclick=function(){go('p',S.i,Q.length-1)};
+ document.getElementById('nx').onclick=function(){go('p',S.i+1)};
+ document.getElementById('redo').onclick=function(){S.ans=[];go('p',S.i,0)};
+}
+
+/* ---------- Texto que chega no WhatsApp ---------- */
+function fmt(f){var v=S.v[f.k];
+ if(f.ty==='chk')return null;
+ if(f.ty==='many')v=(v||[]).join(', ');
+ if(v==null||String(v).trim()==='')return null;
+ return String(v).trim()+(f.ty==='cm'?' cm':'');
+}
+var SH={idade:'Idade',cidade:'Cidade',prof:'Profissão',formato:'Formato de trabalho',civil:'Estado civil',filhos:'Filhos',conheceu:'Como conheceu',
+ momento:'Momento de vida',ambientes:'Ambientes da semana',trabalho:'Rotina de trabalho',compromissos:'Compromissos',horas:'Tempo para si',duvida:'Mais dúvida ao se vestir em',
+ sente:'Como se sente com a imagem',percebida:'Como acha que é percebida',gostaria:'Como gostaria de ser percebida',comunica:'Imagem comunica',diferenca:'Diferença dentro e fora',diaadia:'Ao se vestir no dia a dia',atrapalha:'Quando a imagem atrapalha',evitou:'Já evitou oportunidades',impacto:'Impacto profissional',maturidade:'Acompanha a maturidade',
+ motivo:'Motivo agora',transformar:'Quer transformar',final:'Como quer se sentir ao final',ajuda:'Precisa de ajuda com',antes:'Consultoria anterior',
+ busca:'Onde busca referências',admira:'Quem admira',gosto:'Gosto e personalidade',
+ c_usa:'Cores que mais usa',c_evita:'Cores que evita',c_ama:'Ama mas acha que não fica bem',c_armario:'Cor predominante no armário',c_preto:'Usa preto',c_metal:'Metal',c_elogio:'Elogios com a cor',c_confiante:'Cor que dá confiança',c_apagada:'Cor que apaga',c_trabalho:'Cor exigida no trabalho',c_compra:'Escolhe primeiro pela',c_analise:'Coloração anterior',
+ valorizar:'Gosta de valorizar',evidenciar:'Prefere não evidenciar',limitacao:'Limitações',calc_gosta:'Calçados que gosta',calc_nao:'Calçados que não usa',oculos:'Óculos',
+ g_define:'Guarda-roupa',g_comb:'Muitas peças e poucas combinações',g_evita:'Peças que evita',g_compra:'Compra por',g_acess:'Acessórios que usa',g_bolsas:'Bolsas',
+ m_altura:'Altura',m_roupa:'Numeração de roupas',m_calcado:'Numeração de calçados',m_ombros:'Ombros (circunferência)',m_busto:'Busto',m_cintura:'Cintura',m_abdomen:'Abdômen',m_quadril:'Quadril',m_cintpes:'Cintura até os pés',m_cintcab:'Cintura até o topo da cabeça',
+ extra:'Observações'};
+function texto(){
+ var L=['*FICHA DE IMAGEM | Luciana Rossetto*','','Nome: '+(S.v.nome||'').trim(),'WhatsApp: '+(S.v.tel||'').trim()];
+ if(S.v.email)L.push('E-mail: '+S.v.email.trim());
+ L.push('Serviço: '+S.v.serv);
+ P.forEach(function(pg){
+  if(pg.quiz){L.push('','*RODA DE ESTILO*');top3().forEach(function(x,i){L.push((i+1)+'. '+ST[x.k].n)});return}
+  if(pg.fotos){L.push('','*FOTOS QUE VOU ENVIAR EM SEGUIDA*');var n=0;pg.f.forEach(function(f){(S.v[f.k]||[]).forEach(function(ix){n++;L.push(n+'. '+f.o[ix])})});return}
+  var sec=[];pg.f.forEach(function(f){if(f.k==='aut')return;var v=fmt(f);if(v)sec.push((SH[f.k]||f.l)+': '+v)});
+  if(sec.length){L.push('','*'+pg.t.replace(/<[^>]+>/g,'').toUpperCase()+'*');L=L.concat(sec)}
+ });
+ L.push('','Autorizo o uso das minhas respostas e fotos somente para a minha análise de imagem.');
+ return L.join('\n');
+}
+function resumo(){
+ var txt=texto(),wa='https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt);
+ var n=0;P.forEach(function(pg){if(pg.fotos)pg.f.forEach(function(f){n+=(S.v[f.k]||[]).length})});
+ var h=BR+'<span class="tag">TUDO PRONTO</span><h1>Obrigada, <em>'+esc(first())+'</em></h1><p class="sub">Confira o resumo abaixo. Se algo estiver errado, volte e corrija antes de enviar.</p>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Como enviar</p><ol class="steps"><li>Toque em <b>Enviar minha ficha</b> e envie a mensagem que vai abrir no WhatsApp</li><li>Na mesma conversa, envie as '+n+' fotos que você marcou, na ordem da lista, com o número de cada uma</li></ol><p class="tip">Se a mensagem não abrir completa no seu celular, toque em <b>Copiar minhas respostas</b> e cole na conversa com a Luciana.</p></div>'+
+ '<a class="btn" id="env" href="'+wa+'" target="_blank" rel="noopener">Enviar minha ficha</a>'+
+ '<button class="btn alt" id="cp">Copiar minhas respostas</button><div class="ok" id="ok"></div>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Resumo das suas respostas</p>';
+ txt.split('\n\n').slice(1).forEach(function(b){var ls=b.split('\n');h+='<div class="sumsec"><h4>'+esc(ls[0].replace(/\*/g,''))+'</h4><p>'+esc(ls.slice(1).join('\n'))+'</p></div>'});
+ h+='</div><button class="btn alt" id="ed">Voltar e corrigir</button>'+FT;
+ app.innerHTML=h;
+ document.getElementById('ed').onclick=function(){go('p',0)};
+ document.getElementById('cp').onclick=function(){
+  var ok=document.getElementById('ok');
+  function done(){ok.textContent='Respostas copiadas. Agora é só colar na conversa do WhatsApp.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else fb();
+  function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){ok.textContent='Não consegui copiar automaticamente. Selecione o resumo e copie.'}document.body.removeChild(t)}
+ };
+}
+function render(){
+ window.scrollTo(0,0);
+ if(S.st==='intro')intro();else if(S.st==='p')page();else if(S.st==='estilos')estilos();else resumo();
+}
+render();
+})();
+</script>
+</body>
+</html>
