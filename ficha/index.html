@@ -109,12 +109,19 @@ var P=[
   {k:'trabalho',l:'Como é a sua rotina de trabalho? Com quem você se relaciona (clientes, equipe, diretoria, pacientes...)?',ty:'ta'},
   {k:'compromissos',l:'Quais são os seus principais compromissos pessoais, profissionais e sociais?',ty:'ta'},
   {k:'horas',l:'Quanto tempo por dia você dedica a si mesma?',ty:'t',ph:'Ex.: 1 hora, 3 vezes por semana'},
-  {k:'duvida',l:'Em quais ambientes você tem mais dúvida na hora de se vestir?',ty:'ta',r:1}
+  {k:'duvida',l:'Em quais ambientes você tem mais dúvida na hora de se vestir?',ty:'ta',r:1},
+  {k:'eventuais',l:'Quais ocasiões eventuais costumam aparecer na sua agenda? (casamentos, viagens, palestras, formaturas...)',ty:'ta'},
+  {k:'escolha',l:'Como é o seu processo de escolha da roupa? Você decide na hora, na véspera, pela previsão do tempo, pelo compromisso do dia?',ty:'ta'},
+  {k:'ativfis',l:'Você pratica alguma atividade física? Qual e com que frequência?',ty:'t'},
+  {k:'crenca',l:'Existe alguma crença, religião ou costume que orienta a sua forma de se vestir e que deve ser respeitado?',ty:'t'},
+  {k:'queria',l:'O que você gostaria de usar e ainda não usa? O que impede?',ty:'ta'}
  ]},
- {id:'imagem',tag:'ETAPA 3',t:'Sua imagem <em>hoje</em>',s:'Não existe resposta certa. Quanto mais sincera, mais certeira será a análise.',f:[
+ {id:'imagem',tag:'ETAPA 3',t:'Sua imagem <em>hoje</em>',s:'Não existe resposta certa. Use palavras-chave e frases curtas, livre de julgamentos. Quanto mais sincera, mais certeira será a análise.',f:[
   {k:'sente',l:'Como você se sente em relação à sua imagem hoje?',ty:'ta',r:1},
-  {k:'percebida',l:'Como você acredita que a sua imagem é percebida pelas pessoas?',ty:'ta',r:1},
-  {k:'gostaria',l:'Como você gostaria de ser percebida a partir da sua imagem?',ty:'ta',r:1},
+  {k:'autoimagem',l:'Como você se vê? Escreva palavras que descrevem a imagem que você tem de si mesma',ty:'ta',r:1},
+  {k:'essencia',l:'Como você realmente é? Escreva palavras que descrevem a sua essência, quem você é por dentro',ty:'ta',r:1},
+  {k:'percebida',l:'Como você acredita que é vista pelas pessoas?',ty:'ta',r:1},
+  {k:'gostaria',l:'Como você quer ser vista a partir da sua imagem?',ty:'ta',r:1},
   {k:'comunica',l:'Hoje, a sua imagem comunica mais:',ty:'one',o:['Autoridade','Proximidade','Elegância','Neutralidade','Não sei dizer']},
   {k:'diferenca',l:'Existe diferença entre quem você é por dentro e o que a sua imagem comunica por fora?',ty:'ta'},
   {k:'diaadia',l:'Como você se sente ao se vestir no dia a dia? Quais são os maiores desafios ao montar uma composição?',ty:'ta',r:1},
@@ -127,6 +134,8 @@ var P=[
   {k:'motivo',l:'O que motivou você a buscar a consultoria neste momento?',ty:'ta',r:1},
   {k:'transformar',l:'O que você espera transformar ou ajustar?',ty:'ta',r:1},
   {k:'final',l:'Como você gostaria de se sentir ao concluir o processo?',ty:'ta',r:1},
+  {k:'obj_insp',l:'Objetivos inspiracionais: o que você deseja sentir e transmitir com a sua imagem? E o que isso significa para você em cores, peças, calçados ou acessórios?',ty:'ta',r:1,ph:'Ex.: ser elegante, porém básica. Para mim isso é usar alfaiataria em tons neutros e joias discretas'},
+  {k:'obj_func',l:'Objetivos funcionais: quais demandas práticas você quer resolver?',ty:'ta',r:1,ph:'Ex.: usar mais o que já tenho, aprender a usar comprimento midi, combinar melhor as cores, levar peças do trabalho para o lazer'},
   {k:'ajuda',l:'Em quais aspectos você sente que precisa de mais ajuda?',ty:'many',o:['Estilo pessoal','Combinar as peças','Cores que me valorizam','Modelagens para o meu corpo','Guarda-roupa estratégico','Compras mais inteligentes','Acessórios','Imagem profissional','Eventos e ocasiões','Organização do armário','Confiança pessoal']},
   {k:'antes',l:'Você já fez consultoria de imagem, estilo ou coloração antes? Se sim, como foi?',ty:'ta'}
  ]},
@@ -134,7 +143,13 @@ var P=[
  {id:'refs',tag:'ETAPA 6',t:'Suas <em>referências</em>',s:'O que você admira também revela quem você é.',f:[
   {k:'busca',l:'Você costuma buscar referências de estilo? Onde?',ty:'t',ph:'Ex.: Instagram, Pinterest, revistas, pessoas próximas'},
   {k:'admira',l:'Existe alguém cuja imagem você admira? O que exatamente chama a sua atenção?',ty:'ta'},
-  {k:'gosto',l:'Conte sobre o seu gosto pessoal e a sua personalidade: o que você ama vestir, o que não usaria de jeito nenhum e o que mais quer trabalhar neste processo',ty:'ta',r:1}
+  {k:'gosto',l:'Conte sobre o seu gosto pessoal e a sua personalidade: o que você ama vestir, o que não usaria de jeito nenhum e o que mais quer trabalhar neste processo',ty:'ta',r:1},
+  {k:'codigo',l:'Existe um código de vestuário no seu trabalho? Como ele é?',ty:'t'},
+  {k:'tecidos',l:'Quais tecidos você prefere e quais evita?',ty:'t'},
+  {k:'estampas',l:'Como você se relaciona com estampas? Quais usa ou gostaria de usar?',ty:'t'},
+  {k:'maquiagem',l:'Como é a sua relação com a maquiagem no dia a dia?',ty:'t'},
+  {k:'cabelo',l:'Como você usa o cabelo hoje e como gostaria de usar?',ty:'t'},
+  {k:'unhas',l:'Como você costuma usar as unhas e os esmaltes?',ty:'t'}
  ]},
  {id:'cores',tag:'ETAPA 7',t:'Você e as <em>cores</em>',s:'Estas respostas complementam as fotos de rosto que você vai enviar.',f:[
   {k:'c_usa',l:'Quais cores você mais usa hoje?',ty:'t',r:1},
@@ -148,6 +163,12 @@ var P=[
   {k:'c_apagada',l:'Qual cor faz você se sentir apagada, cansada ou desconfortável?',ty:'t'},
   {k:'c_trabalho',l:'O seu trabalho exige alguma cor ou uniforme?',ty:'t'},
   {k:'c_compra',l:'Quando compra uma roupa, você escolhe primeiro pela:',ty:'one',o:['Cor','Modelagem','Tecido','Preço','Marca']},
+  {k:'c_temp',l:'Você prefere cores quentes ou frias?',ty:'one',o:['Quentes','Frias','As duas','Não sei']},
+  {k:'c_luz',l:'Você prefere cores claras ou escuras?',ty:'one',o:['Claras','Escuras','As duas','Não sei']},
+  {k:'c_int',l:'Você prefere cores opacas ou chamativas?',ty:'one',o:['Opacas','Chamativas','As duas','Não sei']},
+  {k:'c_make',l:'Quais cores você usa na maquiagem e nos esmaltes?',ty:'t'},
+  {k:'c_moda',l:'Você costuma usar as cores da moda?',ty:'one',o:['Sim','Às vezes','Não']},
+  {k:'c_aprender',l:'O que você quer aprender sobre cores neste processo?',ty:'t'},
   {k:'c_analise',l:'Já fez análise de coloração pessoal? Se sim, há quanto tempo e qual foi o resultado?',ty:'t'}
  ]},
  {id:'corpo',tag:'ETAPA 8',t:'Seu corpo e o seu <em>conforto</em>',s:'O corpo de hoje merece ser vestido com cuidado e intenção.',f:[
@@ -166,21 +187,19 @@ var P=[
   {k:'g_acess',l:'Quais acessórios você mais usa no dia a dia?',ty:'t'},
   {k:'g_bolsas',l:'Quais modelos de bolsa atendem melhor à sua rotina?',ty:'t'}
  ]},
- {id:'medidas',tag:'ETAPA 10',t:'Dados e <em>medidas</em>',s:'Use uma fita métrica flexível, em pé, relaxada, com roupa justa e fina. A fita fica rente ao corpo, sem apertar. Se possível, peça ajuda a alguém. Todas as medidas em centímetros.',f:[
+ {id:'medidas',tag:'ETAPA 10',t:'Dados e <em>proporções</em>',s:'Seguimos o princípio da Fita Body Positive: medimos somente a largura da parte da frente do corpo, de um lado ao outro, nunca ao redor. O objetivo é conhecer as proporções entre ombros, cintura e quadris, sem julgamento. Fique de frente para o espelho, com roupa justa e fina, e segure a fita esticada e reta na frente do corpo, sem contornar as laterais. Se possível, peça ajuda a alguém. Todas as medidas em centímetros.',f:[
   {k:'m_altura',l:'Altura',ty:'cm',r:1,lo:120,hi:220,how:'Em pé, descalça, encostada na parede. Marque o ponto mais alto da cabeça e meça do chão até a marca.'},
   {k:'m_roupa',l:'Numeração de roupas',ty:'t',r:1,ph:'Ex.: 40 ou M'},
   {k:'m_calcado',l:'Numeração de calçados',ty:'t',r:1,ph:'Ex.: 36'},
-  {k:'m_ombros',l:'Ombros, circunferência',ty:'cm',r:1,lo:60,hi:180,how:'Passe a fita ao redor dos dois ombros, na parte mais larga, com os braços soltos ao lado do corpo.'},
-  {k:'m_busto',l:'Busto',ty:'cm',r:1,lo:60,hi:180,how:'Ao redor do tórax, na parte mais volumosa do busto, com a fita paralela ao chão. Use um sutiã comum.'},
-  {k:'m_cintura',l:'Cintura',ty:'cm',r:1,lo:45,hi:180,how:'Ao redor da parte mais fina do tronco, um pouco acima do umbigo. Respire normalmente, sem encolher a barriga.'},
-  {k:'m_abdomen',l:'Abdômen',ty:'cm',lo:45,hi:190,how:'Ao redor da barriga, na altura do umbigo. Se for igual à cintura, repita o valor.'},
-  {k:'m_quadril',l:'Quadril',ty:'cm',r:1,lo:60,hi:200,how:'Ao redor da parte mais larga do quadril, incluindo o bumbum, com os pés juntos.'},
+  {k:'m_ombros',l:'Ombros, largura da frente',ty:'cm',r:1,lo:20,hi:80,how:'Pela frente do corpo, de uma ponta à outra do osso que divide o ombro e o braço. Braços soltos ao lado do corpo.'},
+  {k:'m_cintura',l:'Cintura, largura da frente',ty:'cm',r:1,lo:15,hi:90,how:'Na dobra do tronco, um pouco acima do umbigo. Pela frente do corpo, de uma lateral à outra. Respire normalmente, sem encolher a barriga.'},
+  {k:'m_quadril',l:'Quadris, largura da frente',ty:'cm',r:1,lo:20,hi:100,how:'Na parte maior da bacia, na altura dos ossos da frente do quadril, a partir do início visível da curva. Pela frente do corpo, de uma lateral à outra, com os pés juntos.'},
   {k:'m_cintpes',l:'Comprimento da cintura até os pés',ty:'cm',r:1,lo:60,hi:150,how:'Descalça, da linha da cintura até o chão, pela lateral do corpo.'},
   {k:'m_cintcab',l:'Comprimento da cintura até o topo da cabeça',ty:'cm',r:1,lo:40,hi:110,how:'Da linha da cintura até o ponto mais alto da cabeça. Dica: altura menos a medida anterior.'}
  ]},
  {id:'fotos',tag:'ETAPA 11',t:'Suas <em>fotografias</em>',s:'Marque as fotos que você vai enviar. Depois de enviar a ficha, mande as fotos na mesma conversa do WhatsApp, nesta ordem, escrevendo o número de cada uma.',fotos:1,f:[
   {k:'f_cor',l:'Fotos para análise de cores',ty:'chk',intro:'Durante o dia, perto de uma janela, com luz natural indireta. Sem filtro, sem modo beleza e sem luz artificial direta. Rosto limpo, sem maquiagem, cabelo preso ou afastado do rosto e sem acessórios.',o:['Rosto de frente, bem próximo, expressão neutra','Rosto em ângulo de 45 graus para o lado direito','Rosto em ângulo de 45 graus para o lado esquerdo','Rosto sorrindo','Olhos bem de perto','Cabelo solto, em luz natural','Meio corpo, de frente, em luz natural','Foto extra perto da janela, se a Luciana pedir para confirmar pele, olhos e contraste']},
-  {k:'f_corpo',l:'Fotos para estrutura corporal e proporções',ty:'chk',intro:'Roupa justa ao corpo (top e legging ou roupa de ginástica), fundo liso e claro. Câmera reta, na altura do centro do corpo, sem fotografar de cima para baixo ou de baixo para cima.',o:['Corpo inteiro, de frente','Corpo inteiro, perfil direito','Corpo inteiro, perfil esquerdo','Corpo inteiro, de costas','Tronco de frente, mostrando ombros, busto e cintura','Tronco de perfil','Pés vistos de cima']},
+  {k:'f_corpo',l:'Fotos para estrutura corporal e proporções',ty:'chk',intro:'Roupa justa ao corpo (top e legging ou roupa de ginástica), fundo liso e claro. Câmera reta, na altura do centro do corpo, sem fotografar de cima para baixo ou de baixo para cima.',o:['Corpo inteiro, de frente','Corpo inteiro, perfil direito','Corpo inteiro, perfil esquerdo','Corpo inteiro, de costas','Tronco de frente, mostrando ombros, cintura e quadris','Tronco de perfil','Pés vistos de cima']},
   {k:'f_arm',l:'Fotos do seu guarda-roupa e acervo',ty:'chk',intro:'Pode fotografar as peças esticadas na cama ou penduradas, com boa luz. Várias peças por foto ajudam a ganhar tempo.',o:['10 partes de baixo (calças, saias, shorts)','30 partes de cima (blusas, camisas, camisetas)','Acessórios: colares, anéis, pulseiras e brincos','6 bolsas','6 sapatos e cintos','6 terceiras peças: jaquetas, blazers, coletes, lenços, trench coat, suéter']},
   {k:'f_ref',l:'Suas referências visuais',ty:'chk',intro:'Podem ser prints do Instagram ou do Pinterest.',o:['5 fotos de composições que você usaria','5 imagens de composições que você admira, mas não sabe se funcionariam em você']}
  ]},
@@ -208,7 +227,7 @@ function first(){return (S.v.nome||'').trim().split(' ')[0]}
 function intro(){
  var tem=Object.keys(S.v).length>2;
  app.innerHTML=BR+'<h1>Sua <em>Ficha de Imagem</em></h1><p class="sub">Este é o ponto de partida da sua consultoria. Com as suas respostas, medidas e fotos, a Luciana prepara a análise de estilo, cores, estrutura corporal e guarda-roupa feita para você.</p><div class="rule"></div>'+
- '<div class="card"><p style="font-weight:600;color:var(--vinho)">Como funciona</p><ol class="steps"><li>Perguntas sobre você, rotina, imagem e objetivos</li><li>Quiz da Roda de Estilo</li><li>Cores, corpo e guarda-roupa</li><li>Medidas com passo a passo</li><li>Lista das fotos e envio pelo WhatsApp</li></ol><p class="tip">Leva cerca de 25 minutos, sem contar as fotos. As respostas ficam salvas neste aparelho: se precisar parar, é só abrir o link de novo e continuar.</p></div>'+
+ '<div class="card"><p style="font-weight:600;color:var(--vinho)">Como funciona</p><ol class="steps"><li>Perguntas sobre você, rotina, imagem e objetivos</li><li>Quiz da Roda de Estilo</li><li>Cores, corpo e guarda-roupa</li><li>Proporções do corpo com passo a passo</li><li>Lista das fotos e envio pelo WhatsApp</li></ol><p class="tip">Leva cerca de 30 minutos, sem contar as fotos. As respostas ficam salvas neste aparelho: se precisar parar, é só abrir o link de novo e continuar.</p></div>'+
  '<label for="nome">Seu nome completo</label><input id="nome" autocomplete="name" value="'+esc(S.v.nome)+'">'+
  '<label for="tel">Seu WhatsApp com DDD</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="'+esc(S.v.tel)+'">'+
  '<label for="email">Seu e-mail <span class="opc">(opcional)</span></label><input id="email" type="email" autocomplete="email" value="'+esc(S.v.email)+'">'+
@@ -232,8 +251,8 @@ function head(lbl){var pct=Math.round(stepNo()/TOTAL*100);return BR+'<div class=
 function field(f){
  var v=S.v[f.k],h='',op=f.r?'':' <span class="opc">(opcional)</span>';
  if(f.ty==='t')return '<label for="'+f.k+'">'+esc(f.l)+op+'</label><input id="'+f.k+'" data-k="'+f.k+'" placeholder="'+esc(f.ph||'')+'" value="'+esc(v)+'">';
- if(f.ty==='ta')return '<label for="'+f.k+'">'+esc(f.l)+op+'</label><textarea id="'+f.k+'" data-k="'+f.k+'">'+esc(v)+'</textarea>';
- if(f.ty==='cm')return '<div class="card" style="padding:14px 16px"><label for="'+f.k+'" style="margin:0 0 8px">'+esc(f.l)+op+'</label><div class="unit"><input id="'+f.k+'" data-k="'+f.k+'" inputmode="decimal" placeholder="Ex.: 92" value="'+esc(v)+'"><span>cm</span></div><details class="how"><summary>Como medir</summary>'+esc(f.how)+'</details></div>';
+ if(f.ty==='ta')return '<label for="'+f.k+'">'+esc(f.l)+op+'</label><textarea id="'+f.k+'" data-k="'+f.k+'" placeholder="'+esc(f.ph||'')+'">'+esc(v)+'</textarea>';
+ if(f.ty==='cm')return '<div class="card" style="padding:14px 16px"><label for="'+f.k+'" style="margin:0 0 8px">'+esc(f.l)+op+'</label><div class="unit"><input id="'+f.k+'" data-k="'+f.k+'" inputmode="decimal" placeholder="Ex.: 38" value="'+esc(v)+'"><span>cm</span></div><details class="how"><summary>Como medir</summary>'+esc(f.how)+'</details></div>';
  if(f.ty==='one'||f.ty==='many'){
   var sel=f.ty==='many'?(v||[]):[v];
   h='<div class="lbl">'+esc(f.l)+op+(f.ty==='many'?' <span class="opc">Pode marcar mais de uma.</span>':'')+'</div><div class="opts" data-g="'+f.k+'" data-ty="'+f.ty+'">';
@@ -335,14 +354,14 @@ function fmt(f){var v=S.v[f.k];
  return String(v).trim()+(f.ty==='cm'?' cm':'');
 }
 var SH={idade:'Idade',cidade:'Cidade',prof:'Profissão',formato:'Formato de trabalho',civil:'Estado civil',filhos:'Filhos',conheceu:'Como conheceu',
- momento:'Momento de vida',ambientes:'Ambientes da semana',trabalho:'Rotina de trabalho',compromissos:'Compromissos',horas:'Tempo para si',duvida:'Mais dúvida ao se vestir em',
- sente:'Como se sente com a imagem',percebida:'Como acha que é percebida',gostaria:'Como gostaria de ser percebida',comunica:'Imagem comunica',diferenca:'Diferença dentro e fora',diaadia:'Ao se vestir no dia a dia',atrapalha:'Quando a imagem atrapalha',evitou:'Já evitou oportunidades',impacto:'Impacto profissional',maturidade:'Acompanha a maturidade',
- motivo:'Motivo agora',transformar:'Quer transformar',final:'Como quer se sentir ao final',ajuda:'Precisa de ajuda com',antes:'Consultoria anterior',
- busca:'Onde busca referências',admira:'Quem admira',gosto:'Gosto e personalidade',
- c_usa:'Cores que mais usa',c_evita:'Cores que evita',c_ama:'Ama mas acha que não fica bem',c_armario:'Cor predominante no armário',c_preto:'Usa preto',c_metal:'Metal',c_elogio:'Elogios com a cor',c_confiante:'Cor que dá confiança',c_apagada:'Cor que apaga',c_trabalho:'Cor exigida no trabalho',c_compra:'Escolhe primeiro pela',c_analise:'Coloração anterior',
+ momento:'Momento de vida',ambientes:'Ambientes da semana',trabalho:'Rotina de trabalho',compromissos:'Compromissos',horas:'Tempo para si',duvida:'Mais dúvida ao se vestir em',eventuais:'Ocasiões eventuais',escolha:'Processo de escolha',ativfis:'Atividade física',crenca:'Crença ou costume a respeitar',queria:'Gostaria de usar e não usa',
+ sente:'Como se sente com a imagem',autoimagem:'Autoimagem (como se vê)',essencia:'Imagem de essência (como realmente é)',percebida:'Imagem percebida (como acredita ser vista)',gostaria:'Imagem de harmonia (como quer ser vista)',comunica:'Imagem comunica',diferenca:'Diferença dentro e fora',diaadia:'Ao se vestir no dia a dia',atrapalha:'Quando a imagem atrapalha',evitou:'Já evitou oportunidades',impacto:'Impacto profissional',maturidade:'Acompanha a maturidade',
+ motivo:'Motivo agora',transformar:'Quer transformar',final:'Como quer se sentir ao final',obj_insp:'Objetivos inspiracionais',obj_func:'Objetivos funcionais',ajuda:'Precisa de ajuda com',antes:'Consultoria anterior',
+ busca:'Onde busca referências',admira:'Quem admira',gosto:'Gosto e personalidade',codigo:'Código de vestuário',tecidos:'Tecidos',estampas:'Estampas',maquiagem:'Maquiagem',cabelo:'Cabelo',unhas:'Unhas e esmaltes',
+ c_usa:'Cores que mais usa',c_evita:'Cores que evita',c_ama:'Ama mas acha que não fica bem',c_armario:'Cor predominante no armário',c_preto:'Usa preto',c_metal:'Metal',c_elogio:'Elogios com a cor',c_confiante:'Cor que dá confiança',c_apagada:'Cor que apaga',c_trabalho:'Cor exigida no trabalho',c_compra:'Escolhe primeiro pela',c_temp:'Quentes ou frias',c_luz:'Claras ou escuras',c_int:'Opacas ou chamativas',c_make:'Cores na maquiagem e esmaltes',c_moda:'Usa cores da moda',c_aprender:'Quer aprender sobre cores',c_analise:'Coloração anterior',
  valorizar:'Gosta de valorizar',evidenciar:'Prefere não evidenciar',limitacao:'Limitações',calc_gosta:'Calçados que gosta',calc_nao:'Calçados que não usa',oculos:'Óculos',
  g_define:'Guarda-roupa',g_comb:'Muitas peças e poucas combinações',g_evita:'Peças que evita',g_compra:'Compra por',g_acess:'Acessórios que usa',g_bolsas:'Bolsas',
- m_altura:'Altura',m_roupa:'Numeração de roupas',m_calcado:'Numeração de calçados',m_ombros:'Ombros (circunferência)',m_busto:'Busto',m_cintura:'Cintura',m_abdomen:'Abdômen',m_quadril:'Quadril',m_cintpes:'Cintura até os pés',m_cintcab:'Cintura até o topo da cabeça',
+ m_altura:'Altura',m_roupa:'Numeração de roupas',m_calcado:'Numeração de calçados',m_ombros:'Ombros, largura da frente',m_cintura:'Cintura, largura da frente',m_quadril:'Quadris, largura da frente',m_cintpes:'Cintura até os pés',m_cintcab:'Cintura até o topo da cabeça',
  extra:'Observações'};
 function texto(){
  var L=['*FICHA DE IMAGEM | Luciana Rossetto*','','Nome: '+(S.v.nome||'').trim(),'WhatsApp: '+(S.v.tel||'').trim()];
